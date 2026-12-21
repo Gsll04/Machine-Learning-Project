@@ -1,0 +1,11 @@
+split,method,n_features,macro_f1
+mixed,Lasso_L1_OVR_RF,20,0.4494
+mixed,RFE_RFC,20,0.4789
+mixed,RFE_ETC,20,0.5133
+mixed,RFE_SVC_linear,20,0.4703
+mixed,RFE_DTC,20,0.4938
+unseen,Lasso_L1_OVR_RF,20,0.1924
+unseen,RFE_RFC,20,0.1891
+unseen,RFE_ETC,20,0.1936
+unseen,RFE_SVC_linear,20,0.158
+unseen,RFE_DTC,20,0.2239

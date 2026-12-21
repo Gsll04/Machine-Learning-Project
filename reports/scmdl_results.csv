@@ -1,0 +1,3 @@
+experiment,model,accuracy,macro_f1
+Mixed_User,SCM-DL,0.5377,0.5281
+Unseen_User,SCM-DL,0.2407,0.231
