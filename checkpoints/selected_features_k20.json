@@ -1,0 +1,25 @@
+{
+  "features": [
+    "trim_duration_sec",
+    "tempo_bpm",
+    "trim_ratio",
+    "f0_slope",
+    "mfcc_13_std",
+    "onset_strength_mean",
+    "mfcc_12_std",
+    "mfcc_10_std",
+    "mfcc_9_std",
+    "onset_rate",
+    "raw_duration_sec",
+    "duration_sec",
+    "mfcc_11_std",
+    "rms_std",
+    "mfcc_7_std",
+    "mfcc_1_std",
+    "mfcc_12_mean",
+    "mfcc_3_std",
+    "mfcc_10_mean",
+    "mfcc_4_mean"
+  ],
+  "best_groupkfold_macro_f1": 0.5120952897511721
+}

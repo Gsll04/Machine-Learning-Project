@@ -1,0 +1,45 @@
+﻿{
+  "project": "Fiyu! Whistle-Controlled Computer Using SCM-DL",
+  "dataset": {
+    "total_valid_recordings": 1459,
+    "excluded_corrupt_recordings": 10,
+    "classes": ["C01", "C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10"],
+    "participant_anonymization": "Mapped to P01..Pn in public reports; raw student/participant IDs excluded",
+    "feature_count_clean": 50,
+    "nan_inf_count": 0
+  },
+  "validation": {
+    "protocol": "Participant-grouped GroupKFold (5 folds)",
+    "seeds_run": [42, 101, 202],
+    "note": "Initial 5-seed plan was executed with 3 seeds (42, 101, 202) for runtime budget; report mean and std explicitly.",
+    "feature_selection_method": "Shadow-feature ExtraTrees/RF approximation (not official BorutaPy package) and Chi2 inside folds",
+    "metric_averaging": "macro"
+  },
+  "architecture": {
+    "name": "SCMDL (Split-Combine-Merge Deep Learning)",
+    "split_combine_merge_summary": "Three parallel linear branches process the input feature vector (Split), concatenate branch embeddings (Combine), and pass through a dense classification head (Merge).",
+    "branches": [
+      {"name": "branch1", "layers": ["Linear(in_dim, 64)", "ReLU", "Dropout(0.3)"]},
+      {"name": "branch2", "layers": ["Linear(in_dim, 64)", "ReLU", "Dropout(0.3)"]},
+      {"name": "branch3", "layers": ["Linear(in_dim, 128)", "ReLU", "Dropout(0.3)"]}
+    ],
+    "merged_dim": 256,
+    "head": ["Linear(256, 128)", "ReLU", "Dropout(0.3)", "Linear(128, 64)", "ReLU", "Dropout(0.3)", "Linear(64, num_classes)"]
+  },
+  "training": {
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 64,
+    "epochs_current_checkpoint_run": 25,
+    "loss_function": "CrossEntropyLoss",
+    "scaler": "StandardScaler (fit inside fold)"
+  },
+  "live_demo": {
+    "script": "src/realtime_demo_mic.py",
+    "audio_backend": "sounddevice",
+    "activation": "Keyboard gate (Enter to record, q to quit) - resolves C10 activation conflict",
+    "cooldown_sec": 1.2,
+    "default_mode": "dry-run"
+  }
+}

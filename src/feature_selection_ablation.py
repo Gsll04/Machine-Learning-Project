@@ -34,9 +34,9 @@ feature_cols = [c for c in df.columns if c not in ignore_cols and pd.api.types.i
 
 def load_split_masks(mode: str):
     candidates = (
-        [Path("data/splits/mixed_user.csv"), Path("data/splits/splits_mixed_user.csv")]
+        [Path("data/processed/split_mixed.csv"), Path("data/splits/mixed_user.csv"), Path("data/splits/splits_mixed_user.csv")]
         if mode == "mixed"
-        else [Path("data/splits/unseen_user.csv"), Path("data/splits/splits_unseen_user.csv")]
+        else [Path("data/processed/split_unseen.csv"), Path("data/splits/unseen_user.csv"), Path("data/splits/splits_unseen_user.csv")]
     )
     for cp in candidates:
         if cp.exists():
@@ -148,3 +148,4 @@ for col, cnt in top_feats:
 (out_dir / "feature_selection_summary.md").write_text("\n".join(lines), encoding="utf-8")
 print(res_df.to_string(index=False))
 print("\nOzeti kaydedildi: reports/feature_selection_ablation.csv ve reports/feature_selection_summary.md")
+
