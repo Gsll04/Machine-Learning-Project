@@ -35,12 +35,12 @@ for wav_path in sorted(raw_dir.rglob("*.wav")):
         "error": error,
     })
 
-df = pd.DataFrame(rows)
+manifest_df = pd.DataFrame(rows)
 out_path = Path("data/processed/manifest.csv")
-df.to_csv(out_path, index=False, encoding="utf-8")
+manifest_df.to_csv(out_path, index=False, encoding="utf-8")
 
-print(f"Toplam dosya: {len(df)}")
-print("Durum dagilimi:\n", df["status"].value_counts(dropna=False))
-print("Klasor dagilimi:\n", df["folder_class"].value_counts(dropna=False))
-print("Komut dagilimi:\n", df["command_id"].value_counts(dropna=False))
-print("Katilimci sayisi:", df["participant_id"].nunique())
+print(f"Total files: {len(manifest_df)}")
+print("Status distribution:\n", manifest_df["status"].value_counts(dropna=False))
+print("Folder distribution:\n", manifest_df["folder_class"].value_counts(dropna=False))
+print("Command distribution:\n", manifest_df["command_id"].value_counts(dropna=False))
+print("Unique participants:", manifest_df["participant_id"].nunique())
