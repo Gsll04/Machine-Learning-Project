@@ -52,7 +52,6 @@ def set_seed(seed: int = SEED) -> None:
 
 
 def normalize_participant_id(pid: str) -> str:
-    """Split hyphen/underscore variants like '230316066-C06-R1' back to '230316066'."""
     return re.split(r"[_-]+", str(pid).strip())[0]
 
 
