@@ -7,3 +7,5 @@ librosa==1.1.0
 soundfile==0.14.0
 matplotlib==3.11.0
 Boruta==0.4.3
+sounddevice==0.5.6
+pyautogui==0.9.54
