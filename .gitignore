@@ -3,3 +3,8 @@ __pycache__/
 *.pyc
 data/
 *.tmp
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
