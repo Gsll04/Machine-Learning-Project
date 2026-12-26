@@ -18,6 +18,10 @@ def parse_command(row):
         return f"C{int(match.group(1)[1:]):02d}"
     return f"C{int(row['folder_class']):02d}"
 
+def normalize_participant_id(pid: str) -> str:
+    parts = [p for p in re.split(r"[_-]+", str(pid).strip()) if p]
+    return parts[0] if parts else "UNKNOWN"
+
 clean_df["command_norm"] = clean_df.apply(parse_command, axis=1)
 clean_df["participant_id"] = clean_df["participant_id"].astype(str).str.strip()
 

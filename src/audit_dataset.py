@@ -1,4 +1,5 @@
-﻿from pathlib import Path
+﻿import re
+from pathlib import Path
 import pandas as pd
 import soundfile as sf
 
@@ -6,7 +7,7 @@ raw_dir = Path("data/raw")
 rows = []
 
 for wav_path in sorted(raw_dir.rglob("*.wav")):
-    parts = wav_path.stem.split("_")
+    parts = [p for p in re.split(r"[_-]+", wav_path.stem.strip()) if p]
     participant_id = parts[0] if len(parts) >= 1 else "UNKNOWN"
     command_id = parts[1] if len(parts) >= 2 else "UNKNOWN"
     repetition_id = parts[2] if len(parts) >= 3 else "UNKNOWN"

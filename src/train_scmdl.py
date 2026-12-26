@@ -2,7 +2,7 @@
 import random
 import re
 from pathlib import Path
-
+from itertools import combinations
 import numpy as np
 import pandas as pd
 import torch
@@ -95,22 +95,35 @@ class SCMDL(nn.Module):
             )
             combine_in += d_out
 
-        self.combine = nn.Sequential(
-            nn.Linear(combine_in, 128),
-            nn.BatchNorm1d(128),
-            nn.ReLU(),
-            nn.Dropout(dropout),
-        )
+        self.pairs = list(combinations(self.branch_names, 2))
+        if self.pairs:
+            self.combine_layers = nn.ModuleDict({
+                f"{a}_{b}": nn.Sequential(
+                    nn.Linear(BRANCH_OUT_DIMS.get(a, 64) + BRANCH_OUT_DIMS.get(b, 64), 128),
+                    nn.Sigmoid(),  
+                )
+                for a, b in self.pairs
+            })
+            merge_in = 128 * len(self.pairs)
+        else:
+            self.combine_layers = None
+            merge_in = BRANCH_OUT_DIMS.get(self.branch_names[0], 64)
+
         self.merge_head = nn.Sequential(
             nn.Linear(128, 64),
             nn.ReLU(),
+            nn.Dropout(dropout),
             nn.Linear(64, num_classes),
         )
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        branch_outputs = [self.split_branches[name](x[:, self.branch_indices[name]]) for name in self.branch_names]
-        combined = self.combine(torch.cat(branch_outputs, dim=1))
-        return self.merge_head(combined)
+        outs = {name: self.split_branches[name](x[:, self.branch_indices[name]]) for name in self.branch_names}
+        if self.combine_layers:
+            pair_outs = [self.combine_layers[f"{a}_{b}"](torch.cat([outs[a], outs[b]], dim=1)) for a, b in self.pairs]
+            merged = torch.cat(pair_outs, dim=1)
+        else:
+            merged = outs[self.branch_names[0]]
+        return self.merge_head(merged)
 
 
 def select_features(
